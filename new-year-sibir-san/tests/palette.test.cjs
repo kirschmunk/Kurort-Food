@@ -21,3 +21,11 @@ test('Sibir room booking matches the supplied coral reference with readable labe
   assert.ok(contrast>=4.5||(contrast>=3&&bold&&size>=18.67),'labels must meet text contrast for their rendered size');
   assert.match(css,/\.ny-room__caption\{[^}]*color:#fff/,'photo captions must stay white');
 });
+
+test('Sibir room cards remain white at rest and on hover',()=>{
+  const css=blockCSS(source,'sibir');
+  for(const selector of [/\.ny-room\{([^}]+)\}/,/\.ny-room:hover\{([^}]+)\}/]){
+    const rule=css.match(selector)[1];
+    assert.match(rule,/background:#fff(?:fff)?(?:;|$)/,'do not tint the room surface');
+  }
+});

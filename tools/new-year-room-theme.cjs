@@ -17,6 +17,13 @@ function blockCSS(css,hotel){
       .replace(`.ny-room__book:hover{background:${t.hover}}`,`.ny-room__book:hover{background:${t.roomButtonHover||t.buttonHover}}`)
       .replaceAll('#263746',t.ink);
   }
+  if(hotel==='sibir'){
+    result=result.replace(/(\.ny-room(?::hover)?\{)([^}]+)\}/g,(_,selector,rule)=>selector+rule
+      .replace(/background:#[0-9a-f]+/,'background:#ffffff')
+      .replace(/border:1px solid #[0-9a-f]+/,'border:1px solid #e6e6e6')
+      .replace(/border-color:#[0-9a-f]+/,'border-color:#d4d4d4')
+      .replace(/box-shadow:[^;]+/,'box-shadow:0 10px 20px #00000014')+'}');
+  }
   return result;
 }
 function contextCSS(hotel){
