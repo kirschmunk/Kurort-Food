@@ -1,7 +1,7 @@
 // Shared presentation only; room data and native popup contracts remain hotel-specific.
 const themes={
   katun:{main:'#4f806d',hover:'#3f6f5d',dark:'#284d42',muted:'#62746a',line:'#d8e8df',pale:'#f5f8f6',tint:'#edf4f0',active:'#e1eee5'},
-  sibir:{main:'#8a6b6f',hover:'#74565a',dark:'#665456',muted:'#746d6d',line:'#e7dfdd',pale:'#fcfbfa',tint:'#f6f2f1',active:'#f0e7e5',button:'#ead9d7',buttonHover:'#dfc7c5',buttonText:'#594447',ink:'#383435'}
+  sibir:{main:'#8a6b6f',hover:'#74565a',dark:'#665456',muted:'#746d6d',line:'#e7dfdd',pale:'#fcfbfa',tint:'#f6f2f1',active:'#f0e7e5',button:'#ead9d7',buttonHover:'#dfc7c5',buttonText:'#594447',ink:'#383435',roomButton:'#f55361',roomButtonHover:'#d64250',roomButtonText:'#fff',roomButtonSize:'19px'}
 };
 function safeFacts(html){
   return html.replace(/<dl class="ny-room__facts">([\s\S]*?)<\/dl>/g,(_,facts)=>
@@ -13,8 +13,8 @@ function blockCSS(css,hotel){
   let result=css.replace(/#[0-9a-f]{8}\b|#[0-9a-f]{6}\b/gi,c=>map[c.toLowerCase()]||c)
     .replace('.ny-room__facts>div{','.ny-room__facts>dl{margin:0;padding:0;border:0;');
   if(t.button){
-    result=result.replace(/(\.ny-room__book\{)([^}]+)(\})/,(_,start,rule,end)=>start+rule.replace(`background:${t.main}`,`background:${t.button}`).replace('color:#fff',`color:${t.buttonText}`)+end)
-      .replace(`.ny-room__book:hover{background:${t.hover}}`,`.ny-room__book:hover{background:${t.buttonHover}}`)
+    result=result.replace(/(\.ny-room__book\{)([^}]+)(\})/,(_,start,rule,end)=>start+rule.replace(`background:${t.main}`,`background:${t.roomButton||t.button}`).replace('color:#fff',`color:${t.roomButtonText||t.buttonText}`).replace('font-size:16px',`font-size:${t.roomButtonSize||'16px'}`)+end)
+      .replace(`.ny-room__book:hover{background:${t.hover}}`,`.ny-room__book:hover{background:${t.roomButtonHover||t.buttonHover}}`)
       .replaceAll('#263746',t.ink);
   }
   return result;
