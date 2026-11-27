@@ -1,0 +1,17 @@
+/* Preview-only styles. Never install this stylesheet on the production site. */
+body>.new-year-page #new-year-rooms{width:min(1196px,calc(100% - 20px))}
+.new-year-page .banquets-static__list{display:grid;gap:40px}
+#ny-katun-booking-demo{box-sizing:border-box;width:min(700px,calc(100% - 28px));max-height:calc(100dvh - 28px);padding:36px 30px 24px;border:0;border-radius:10px;background:#fff;color:#333;font:16px/1.4 Arial,sans-serif;overflow:auto}
+#ny-katun-booking-demo *{box-sizing:border-box}
+#ny-katun-booking-demo::backdrop{background:#0008}
+#ny-katun-booking-demo h2{margin:0 22px 28px;text-align:center;font-size:27px;line-height:1.2}
+#ny-katun-booking-demo .ny-katun-demo-close{position:absolute;right:12px;top:8px;width:36px;height:36px;border:0;background:transparent;font:30px Arial;cursor:pointer}
+#ny-katun-booking-demo .ny-katun-demo-fields{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;background:#f5f5f5;padding:25px 22px;border-radius:8px}
+#ny-katun-booking-demo label{display:block;margin-bottom:12px;font-size:14px;font-weight:700}
+#ny-katun-booking-demo small{font-size:11px;font-weight:400;color:#777}
+#ny-katun-booking-demo input{width:100%;border:1px solid #ddd;border-radius:25px;min-height:48px;padding:10px 18px;font-size:16px;background:#fff}
+#ny-katun-booking-demo .ny-katun-demo-send{grid-column:1/-1;border:0;border-radius:25px;background:linear-gradient(#52bc59,#2da633);color:#fff;min-height:46px;font-size:16px;opacity:.65;cursor:not-allowed}
+#ny-katun-booking-demo .ny-katun-demo-note{font-size:13px;color:#666;margin:18px 0 0}
+@media(max-width:540px){#ny-katun-booking-demo{padding:34px 18px 20px}#ny-katun-booking-demo h2{font-size:23px}#ny-katun-booking-demo .ny-katun-demo-fields{grid-template-columns:1fr;padding:18px}}
+
+body{margin:0}.katun-demo-video{position:relative;display:block;border-radius:20px;overflow:hidden;color:white}.katun-demo-video img{display:block;width:100%;height:auto}.katun-demo-video span{position:absolute;bottom:20px;left:20px;padding:10px 16px;border-radius:10px;background:#173b53e6}.new-year-page .button-primary{display:inline-flex;align-items:center;justify-content:center}.new-year-page .stories a,.new-year-page .card-actions a{color:inherit}

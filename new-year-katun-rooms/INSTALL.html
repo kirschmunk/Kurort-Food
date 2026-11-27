@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Установка блока номеров — Катунь</title>
+<style>body{max-width:800px;margin:40px auto;padding:0 22px;font:16px/1.6 Arial,sans-serif;color:#243746}h1{font-size:27px;line-height:1.25}h2{font-size:20px;margin-top:28px}a{color:#126ea2}li{margin:12px 0}code{font-size:14px;background:#eef5f8;padding:2px 5px;border-radius:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef5f8;padding:16px;border-radius:10px}</style></head><body>
+<h1>Блок номеров для санатория «Катунь»</h1>
+<p>В архиве только блок с четырьмя номерами, стили, фотографии и шрифты. <strong>Полную страницу заменять не нужно.</strong></p>
+<p><a href="https://kirschmunk.github.io/Kurort-Food/new-year-katun-san/#new-year-rooms">Посмотреть демку</a></p>
+<h2>Куда вставить</h2>
+<p>На <a href="https://www.katun-san.ru/promo/render/newyearnew/">новогоднюю страницу санатория «Катунь»</a>, <strong>после всех банкетов — сразу после «Музыкальный взрыв», перед блоком «Новогодние истории»</strong>. В основную контентную колонку, вне карточек банкета.</p>
+<h2>Установка</h2>
+<ol><li>Загрузить папку <code>new-year-katun-rooms</code> в <code>/upload/</code>, сохранив структуру.</li>
+<li>После основных стилей страницы подключить:
+<pre>&lt;link rel="stylesheet" href="/upload/new-year-katun-rooms/rooms.css?v=1"&gt;</pre></li>
+<li>Вставить всё содержимое <code>block.html</code> в указанное место через HTML-редактор. Один раз, как часть страницы при её загрузке.</li>
+<li>Очистить кэш. Проверить фотографии, мобильную версию, ссылку каталога и четыре кнопки бронирования.</li></ol>
+<p>Ширина — до 1196 px, в пределах колонки сайта. На большом экране четыре карточки, на планшете две, на телефоне одна. Стили блока изолированы.</p>
+<h2>Кнопки</h2>
+<p><strong>«Забронировать» открывает штатное окно заявки сайта, без перехода на онлайн-бронирование.</strong> В кнопках уже есть <code>js-theme-modal</code>, <code>data-modal-target="main-modal"</code> и <code>data-modal-caption="Заявка на Новый год!"</code>. Сохранить на странице существующие <code>#main-modal</code>, jQuery и обработчик из <code>/js/script.js</code>. Новую форму и библиотеки добавлять не нужно.</p>
+<p>«Все номера и цены» ведёт в <a href="https://www.katun-san.ru/pricing/">каталог Катуни</a>. Демонстрационную форму из демки переносить не нужно — в архиве её нет.</p>
+<h2>Цены и пути</h2>
+<p>Цены статичные, проверены 27.11.2026 для периода 26.12.2026–08.01.2027: оздоровительная «Лайт» от 2 дней, один взрослый, без детей. При смене тарифа обновить видимую сумму и <code>data-price</code> в нужной карточке. Приписки под блоком нет.</p>
+<p>Если папка установки другая, заменить префикс <code>/upload/new-year-katun-rooms/</code> в <code>block.html</code> и подключении CSS. Внутреннюю структуру папки оставить прежней.</p>
+</body></html>
