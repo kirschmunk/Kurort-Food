@@ -1,7 +1,7 @@
 // Shared presentation only; room data and native popup contracts remain hotel-specific.
 const themes={
   katun:{main:'#4f806d',hover:'#3f6f5d',dark:'#284d42',muted:'#62746a',line:'#d8e8df',pale:'#f5f8f6',tint:'#edf4f0',active:'#e1eee5'},
-  sibir:{main:'#ba4b59',hover:'#9f3545',dark:'#7d3440',muted:'#7a686c',line:'#efdce0',pale:'#fff9f9',tint:'#fff0f1',active:'#fce5e8'}
+  sibir:{main:'#8a6b6f',hover:'#74565a',dark:'#665456',muted:'#746d6d',line:'#e7dfdd',pale:'#fcfbfa',tint:'#f6f2f1',active:'#f0e7e5',button:'#ead9d7',buttonHover:'#dfc7c5',buttonText:'#594447',ink:'#383435'}
 };
 function safeFacts(html){
   return html.replace(/<dl class="ny-room__facts">([\s\S]*?)<\/dl>/g,(_,facts)=>
@@ -10,17 +10,23 @@ function safeFacts(html){
 function blockCSS(css,hotel){
   const t=themes[hotel];
   const map={'#289cd8':t.main,'#147cac':t.hover,'#126ea2':t.dark,'#12668f':t.dark,'#265b78':t.dark,'#667680':t.muted,'#647885':t.muted,'#c8e4f2':t.line,'#e2eaf0':t.line,'#dce7ed':t.line,'#f7fafc':t.pale,'#edf7fc':t.tint,'#dff1fb':t.active,'#e9f5fc':t.active,'#8fc7e3':t.main,'#85c4e3':t.main,'#126ea212':t.dark+'12','#23439316':t.dark+'16'};
-  return css.replace(/#[0-9a-f]{8}\b|#[0-9a-f]{6}\b/gi,c=>map[c.toLowerCase()]||c)
+  let result=css.replace(/#[0-9a-f]{8}\b|#[0-9a-f]{6}\b/gi,c=>map[c.toLowerCase()]||c)
     .replace('.ny-room__facts>div{','.ny-room__facts>dl{margin:0;padding:0;border:0;');
+  if(t.button){
+    result=result.replace(/(\.ny-room__book\{)([^}]+)(\})/,(_,start,rule,end)=>start+rule.replace(`background:${t.main}`,`background:${t.button}`).replace('color:#fff',`color:${t.buttonText}`)+end)
+      .replace(`.ny-room__book:hover{background:${t.hover}}`,`.ny-room__book:hover{background:${t.buttonHover}}`)
+      .replaceAll('#263746',t.ink);
+  }
+  return result;
 }
 function contextCSS(hotel){
   const t=themes[hotel];
   return `\n/* Preview theme: adapted to ${hotel}; not included in the standalone handoff. */
-.new-year-page{--blue:${t.main};--blue-dark:${t.dark};--line:${t.line};--ice:${t.tint};--mint:${t.active};--muted:${t.muted}}
+.new-year-page{--blue:${t.main};--blue-dark:${t.dark};--line:${t.line};--ice:${t.tint};--mint:${t.active};--muted:${t.muted}${t.ink?`;--ink:${t.ink}`:''}}
 .new-year-page .period,.new-year-page .booking-strip,.new-year-page .stories{background-color:${t.tint};background-image:linear-gradient(${t.tint}c9,${t.tint}c9),url('./assets/brief/background-stories.png')}
 .new-year-page .banquet-card{background-color:${t.pale};background-image:linear-gradient(${t.pale}cf,${t.pale}cf),url('./assets/brief/background-banquets.png');border-color:${t.line}}
-.new-year-page .button-primary,.new-year-page .banquet-booking{background:${t.main};color:#fff;border-radius:20px;box-shadow:0 8px 22px ${t.dark}18}
-.new-year-page .button-primary:hover,.new-year-page .banquet-booking:hover{background:${t.hover}}
+.new-year-page .button-primary,.new-year-page .banquet-booking{background:${t.button||t.main};color:${t.buttonText||'#fff'};border-radius:20px;box-shadow:0 8px 22px ${t.dark}18}
+.new-year-page .button-primary:hover,.new-year-page .banquet-booking:hover{background:${t.buttonHover||t.hover}}
 .new-year-page .dinner-card,.new-year-page [aria-labelledby="dinner-title"]>div[style]{background:${t.tint}!important;border-color:${t.line}}
 .new-year-page .banquet-phone,.new-year-page .card-actions a,.new-year-page .story-lines a{color:${t.dark}}
 .new-year-page .banquet-details a{color:${t.dark}!important}

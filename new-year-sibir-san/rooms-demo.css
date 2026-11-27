@@ -4,15 +4,15 @@ body>.new-year-page #new-year-rooms{width:min(1196px,calc(100% - 30px))}
 .new-year-page .banquets-static__list{display:grid;gap:40px}
 .sibir-demo-video{position:relative;display:block;border-radius:20px;overflow:hidden;color:#fff}
 .sibir-demo-video img{display:block;width:100%;height:auto}
-.sibir-demo-video span{position:absolute;bottom:20px;left:20px;padding:10px 16px;border-radius:10px;background:#7d3440e6}
+.sibir-demo-video span{position:absolute;bottom:20px;left:20px;padding:10px 16px;border-radius:10px;background:#665456e6}
 .new-year-page .button-primary{display:inline-flex;align-items:center;justify-content:center}
 .new-year-page .stories a,.new-year-page .card-actions a{color:inherit}
-#ny-sibir-booking-demo{box-sizing:border-box;width:min(460px,calc(100% - 28px));max-height:calc(100dvh - 28px);padding:36px 28px 24px;border:0;border-radius:20px;background:#fff9f9;color:#33262a;font:16px/1.5 Arial,sans-serif;overflow:auto}
+#ny-sibir-booking-demo{box-sizing:border-box;width:min(460px,calc(100% - 28px));max-height:calc(100dvh - 28px);padding:36px 28px 24px;border:0;border-radius:20px;background:#fcfbfa;color:#383435;font:16px/1.5 Arial,sans-serif;overflow:auto}
 #ny-sibir-booking-demo *{box-sizing:border-box}
 #ny-sibir-booking-demo::backdrop{background:#0008}
 #ny-sibir-booking-demo h2{margin:0 20px 25px;text-align:center;font-size:27px;line-height:1.2}
 #ny-sibir-booking-demo .ny-sibir-demo-close{position:absolute;right:12px;top:8px;width:36px;height:36px;border:0;background:transparent;font:30px Arial;cursor:pointer}
 #ny-sibir-booking-demo label{display:block;margin-bottom:8px}
-#ny-sibir-booking-demo input{width:100%;border:1px solid #efdce0;border-radius:12px;min-height:48px;padding:10px 18px;font-size:16px;background:#fff}
-#ny-sibir-booking-demo .ny-sibir-demo-send{width:100%;margin-top:15px;border:0;border-radius:12px;background:#ba4b59;color:#fff;min-height:48px;font-size:16px;opacity:.65;cursor:not-allowed}
-#ny-sibir-booking-demo p{font-size:13px;color:#7a686c;margin:18px 0 0}
+#ny-sibir-booking-demo input{width:100%;border:1px solid #e7dfdd;border-radius:12px;min-height:48px;padding:10px 18px;font-size:16px;background:#fff}
+#ny-sibir-booking-demo .ny-sibir-demo-send{width:100%;margin-top:15px;border:0;border-radius:12px;background:#ead9d7;color:#594447;min-height:48px;font-size:16px;opacity:.65;cursor:not-allowed}
+#ny-sibir-booking-demo p{font-size:13px;color:#746d6d;margin:18px 0 0}
