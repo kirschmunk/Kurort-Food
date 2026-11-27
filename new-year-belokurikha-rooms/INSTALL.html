@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Установка блока номеров — Белокуриха</title>
+<style>body{max-width:800px;margin:40px auto;padding:0 22px;font:16px/1.6 Arial,sans-serif;color:#243746}h1{font-size:27px;line-height:1.25}h2{font-size:20px;margin-top:28px}a{color:#126ea2}li{margin:12px 0}code{font-size:14px;background:#eef5f8;padding:2px 5px;border-radius:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef5f8;padding:16px;border-radius:10px}pre code{padding:0}</style></head><body>
+<h1>Блок номеров для санатория «Белокуриха»</h1>
+<p>В архиве только четыре карточки номеров, стили, фотографии и шрифты. <strong>Полную страницу заменять не нужно.</strong></p>
+<p><a href="https://kirschmunk.github.io/Kurort-Food/new-year-belokurikha-san/?v=20261127#new-year-rooms">Демка блока в составе новогодней страницы</a></p>
+<h2>Куда вставить</h2>
+<p>На <a href="https://www.belokurikha-san.ru/promo/newyearnew/">странице Нового года санатория «Белокуриха»</a>, <strong>после всех банкетов — сразу после «Высота 2027», перед блоком «Новогодние истории»</strong>. В основную контентную колонку, вне карточек и слайдеров.</p>
+<h2>Установка</h2>
+<ol>
+<li>Загрузить папку <code>new-year-belokurikha-rooms</code> из архива в <code>/upload/</code> сайта, сохранив структуру.</li>
+<li>Подключить стили после основных стилей страницы:
+<pre><code>&lt;link rel="stylesheet" href="/upload/new-year-belokurikha-rooms/rooms.css?v=1"&gt;</code></pre></li>
+<li>Вставить всё содержимое <code>block.html</code> в указанное место в HTML-редакторе. Блок вставляется один раз, как обычная часть страницы при её загрузке.</li>
+<li>Очистить кэш. Проверить фотографии, мобильную версию и все четыре кнопки «Забронировать».</li>
+</ol>
+<p>Блок занимает до 1200 px и подстраивается под колонку сайта. На большом экране четыре карточки, на планшете две, на телефоне одна. Стили изолированы и не меняют соседние разделы.</p>
+<h2>Кнопки</h2>
+<p><strong>«Забронировать» открывает уже существующее окно заявки сайта — без перехода на онлайн-бронирование.</strong> В кнопках стоят <code>js-theme-modal</code>, <code>data-modal-target="main-modal"</code> и <code>data-modal-caption="Заявка на Новый год!"</code>. На странице сохранить штатную форму <code>#main-modal</code>, jQuery и обработчик из <code>/js/script.js</code>. Новую форму и дополнительные библиотеки не добавлять.</p>
+<p>«Все номера и цены» ведёт в <a href="https://www.belokurikha-san.ru/room/">каталог санатория «Белокуриха»</a>. Демонстрационную форму и скрипты из полной демки не переносить — в этом архиве их нет.</p>
+<h2>Цены и файлы</h2>
+<p>Цены статичные, сверены 27.11.2026: оздоровительная «Лайт» от 2 дней, 1 взрослый, без детей, период 26.12.2026–08.01.2027. При смене тарифа обновить видимую сумму и <code>data-price</code> в соответствующей карточке. Приписки под карточками нет.</p>
+<p>Если используется другая папка, заменить префикс <code>/upload/new-year-belokurikha-rooms/</code> в <code>block.html</code> и ссылке CSS. Папки <code>assets/rooms</code> и <code>assets/fonts</code> оставить внутри блока.</p>
+</body></html>
