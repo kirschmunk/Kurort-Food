@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Установка блока номеров — Новый год</title>
+<style>body{max-width:820px;margin:40px auto;padding:0 22px;font:16px/1.6 Arial,sans-serif;color:#243746}h1{font-size:27px;line-height:1.25}h2{font-size:20px;margin-top:28px}a{color:#126ea2}li{margin:12px 0}code{font-size:14px;background:#eef5f8;padding:2px 5px;border-radius:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef5f8;padding:16px;border-radius:10px}pre code{padding:0}.note{border-left:3px solid #289cd8;padding-left:16px}</style></head>
+<body>
+<h1>Блок номеров для новогодней страницы портала</h1>
+<p>В архиве <strong>только блок из четырёх номеров</strong>, его стили, фотографии и шрифты. Полную страницу заменять не нужно. JavaScript и сторонние библиотеки не требуются.</p>
+<p><a href="https://kirschmunk.github.io/Kurort-Food/new-year-portal/?v=rooms-block-20261127#new-year-rooms" target="_blank" rel="noopener">Посмотреть блок в составе полной демки</a></p>
+<h2>Куда вставить</h2>
+<p>На <a href="https://belokurikha.ru/sales/novyj-god-v-belokurihe-2/">новогодней странице портала</a>, <strong>сразу после всех новогодних банкетов и перед блоком «Три санатория / Три новогодних истории»</strong>. Вставлять в основную контентную колонку, не внутрь карточки или текста соседнего раздела.</p>
+<h2>Установка</h2>
+<ol>
+<li>Загрузить папку <code>new-year-rooms</code> из архива в <code>/wp-content/uploads/</code> сайта, сохранив структуру файлов.</li>
+<li>Подключить <code>rooms.css</code> после основных стилей сайта — в шаблоне или через подключение стилей WordPress:
+<pre><code>&lt;link rel="stylesheet" href="/wp-content/uploads/new-year-rooms/rooms.css?v=1"&gt;</code></pre></li>
+<li>Открыть <code>block.html</code> и вставить всё его содержимое в указанное место в режиме HTML/«Произвольный HTML». Вставить один раз. Шапку, футер, банкеты и отзывы не менять.</li>
+<li>Очистить кэш страницы. Проверить четыре фотографии, кнопки и мобильную версию: четыре карточки на широком экране, две на планшете, одна на телефоне.</li>
+</ol>
+<p>Ширина блока ограничена 1196 px, внутри более узкой колонки он сжимается. Боковые отступы берёт от основной колонки сайта. Стили изолированы и не меняют соседние разделы. Подключать стили и скрипты из полной демки не нужно.</p>
+<h2>Что важно</h2>
+<ul>
+<li><strong>«Забронировать» открывает существующее окно заявки сайта, без перехода по ссылке.</strong> В кнопках уже стоят <code>data-fancybox</code> и <code>data-src="#hidden_6"</code> — это окно проверено на новогодней странице портала. Штатную форму <code>#hidden_6</code> и подключённый Fancybox сохранить; новую форму и библиотеку не добавлять. После вставки проверить все четыре кнопки. «Все номера и цены» ведёт в каталог портала.</li>
+<li>Цены статичные: оздоровительная «Лайт», 1 взрослый, без детей, период 26.12.2026–08.01.2027; сверены 27.11.2026. При смене тарифов обновить сумму и соответствующий <code>data-price</code> в <code>block.html</code>. Примечания под карточками нет — как в согласованной демке.</li>
+<li>Если папка размещена по другому адресу, заменить префикс <code>/wp-content/uploads/new-year-rooms/</code> в <code>block.html</code> и ссылке подключения CSS. Внутренние папки <code>assets</code> сохранить.</li>
+</ul>
+</body></html>
