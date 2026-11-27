@@ -186,3 +186,16 @@ body>.new-year-page>.final-cta{width:min(1196px,calc(100% - 20px))}
   .new-year-page>.stories,
   .new-year-page>.final-cta{border-radius:18px}
 }
+
+/* Preview theme: adapted to katun; not included in the standalone handoff. */
+.new-year-page{--blue:#4f806d;--blue-dark:#284d42;--line:#d8e8df;--ice:#edf4f0;--mint:#e1eee5;--muted:#62746a}
+.new-year-page .period,.new-year-page .booking-strip,.new-year-page .stories{background-color:#edf4f0;background-image:linear-gradient(#edf4f0c9,#edf4f0c9),url('./assets/brief/background-stories.png')}
+.new-year-page .banquet-card{background-color:#f5f8f6;background-image:linear-gradient(#f5f8f6cf,#f5f8f6cf),url('./assets/brief/background-banquets.png');border-color:#d8e8df}
+.new-year-page .button-primary,.new-year-page .banquet-booking{background:#4f806d;color:#fff;border-radius:20px;box-shadow:0 8px 22px #284d4218}
+.new-year-page .button-primary:hover,.new-year-page .banquet-booking:hover{background:#3f6f5d}
+.new-year-page .dinner-card,.new-year-page [aria-labelledby="dinner-title"]>div[style]{background:#edf4f0!important;border-color:#d8e8df}
+.new-year-page .banquet-phone,.new-year-page .card-actions a,.new-year-page .story-lines a{color:#284d42}
+.new-year-page .banquet-details a{color:#284d42!important}
+.new-year-page .banquet-details li::marker,.new-year-page .dinner-card li::marker{color:#4f806d}
+.new-year-page .highlight{box-shadow:0 12px 28px #284d420d}.new-year-page .highlight:hover{border-color:#4f806d;box-shadow:0 20px 40px #284d4220}
+.new-year-page .review{border-color:#d8e8df;border-top-color:#d2aa39}

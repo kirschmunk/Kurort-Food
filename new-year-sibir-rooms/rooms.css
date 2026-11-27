@@ -1,0 +1,47 @@
+/* Self-contained room block; all rules are isolated to #new-year-rooms. */
+@font-face{font-family:NYSibirRoomsAcrom;src:url('./assets/fonts/Acrom-Regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:NYSibirRoomsAcrom;src:url('./assets/fonts/Acrom-Bold.woff') format('woff');font-weight:700;font-display:swap}
+#new-year-rooms,#new-year-rooms *{box-sizing:border-box}
+#new-year-rooms{--muted:#7a686c;width:100%;max-width:1196px;margin:0 auto;padding:88px 0 32px;font:400 16px/1.55 NYSibirRoomsAcrom,Arial,sans-serif;color:#263746;background:transparent;overflow:visible}
+#new-year-rooms h2,#new-year-rooms h3,#new-year-rooms p{margin-top:0}
+#new-year-rooms h2{font:700 clamp(28px,3vw,40px)/1.14 NYSibirRoomsAcrom,Arial,sans-serif;letter-spacing:-.035em;text-transform:none;margin:0}
+#new-year-rooms h3,#new-year-rooms a,#new-year-rooms dl{font-family:inherit}
+#new-year-rooms .ny-rooms__heading{display:flex;justify-content:space-between;gap:24px}
+@media(max-width:600px){#new-year-rooms{padding-top:58px}}
+#new-year-rooms{scroll-margin-top:24px;padding-bottom:32px}
+#new-year-rooms .ny-rooms__heading{align-items:center;margin-bottom:20px}
+#new-year-rooms .ny-rooms__heading h2{max-width:850px;font-size:clamp(28px,3vw,40px)}
+#new-year-rooms .ny-rooms__catalog{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex-shrink:0;min-height:48px;padding:13px 18px;border:1px solid #efdce0;border-radius:12px;background:#fff0f1;color:#7d3440;font-size:15px;font-weight:700;line-height:1.4;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s,box-shadow .2s}
+#new-year-rooms .ny-rooms__catalog svg{flex:none;width:20px;height:20px}
+#new-year-rooms .ny-rooms__catalog:hover{background:#fce5e8;border-color:#ba4b59;box-shadow:0 5px 14px #7d344012}
+#new-year-rooms .ny-rooms__intro{font-size:16px;color:var(--muted);margin:0 0 28px}
+#new-year-rooms .ny-rooms__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+#new-year-rooms .ny-room{min-width:0;border:1px solid #efdce0;border-radius:14px;overflow:hidden;background:#fff9f9;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+#new-year-rooms .ny-room__visual{position:relative;isolation:isolate;aspect-ratio:.9;background:#242424;overflow:hidden}
+#new-year-rooms .ny-room__visual img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+#new-year-rooms .ny-room__visual::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 28%,rgba(10,10,10,.12) 43%,rgba(10,10,10,.92) 100%);pointer-events:none}
+#new-year-rooms .ny-room__caption{position:absolute;z-index:2;left:20px;right:16px;bottom:22px;color:#fff}
+#new-year-rooms .ny-room__caption h3{font-size:20px;line-height:1.35;font-weight:700;text-transform:none;letter-spacing:0;color:#fff;margin:0;overflow-wrap:break-word}
+#new-year-rooms .ny-room__caption h3 span{white-space:nowrap}
+#new-year-rooms .ny-room__caption sup{font-size:.65em}
+#new-year-rooms .ny-room__caption p{font-size:14px;color:#e7e7e7;margin:0 0 6px}
+#new-year-rooms .ny-room__body{padding:20px 18px 18px}
+#new-year-rooms .ny-room__facts{display:grid;grid-template-columns:1fr 1.1fr .8fr;gap:8px;margin:0 0 18px;padding:0 0 18px;border-bottom:1px solid #efdce0}
+#new-year-rooms .ny-room__facts>dl{margin:0;padding:0;border:0;display:flex;flex-direction:column;min-width:0;gap:4px}
+#new-year-rooms .ny-room__facts dt{font-size:14px;color:#7a686c;line-height:1.25}
+#new-year-rooms .ny-room__facts dd{order:-1;margin:0;font-size:18px;color:#7d3440;font-weight:700;line-height:1.3}
+#new-year-rooms .ny-room__price{margin:0 0 16px;line-height:1.35}
+#new-year-rooms .ny-room__price p{margin:0 0 4px;color:#263746;white-space:nowrap}
+#new-year-rooms .ny-room__price p>span{font-size:16px}
+#new-year-rooms .ny-room__price strong{font-size:27px;font-weight:700}
+#new-year-rooms .ny-room__price>span{font-size:14px;color:#7a686c}
+#new-year-rooms .ny-room__book{display:flex;width:100%;justify-content:center;align-items:center;min-height:48px;padding:12px 8px;border:0;border-radius:9px;background:#ba4b59;color:#fff;font-family:inherit;font-size:16px;font-weight:700;text-decoration:none;text-transform:none;letter-spacing:normal;line-height:1.3;cursor:pointer;appearance:none;transition:background .2s}
+#new-year-rooms .ny-room__book:hover{background:#9f3545}
+#new-year-rooms .ny-room__book:focus-visible,#new-year-rooms .ny-rooms__catalog:focus-visible{outline:3px solid #7d3440;outline-offset:3px}
+@media(hover:hover){#new-year-rooms .ny-room:hover{transform:translateY(-4px);border-color:#ba4b59;box-shadow:0 10px 20px #7d344016;background:#fce5e8}#new-year-rooms .ny-room:hover img{transform:scale(1.045)}}
+@media(max-width:1050px){#new-year-rooms .ny-rooms__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}#new-year-rooms .ny-room__visual{aspect-ratio:1.3}#new-year-rooms .ny-rooms__heading{align-items:center}}
+@media(max-width:600px){#new-year-rooms .ny-rooms__heading{display:block}#new-year-rooms .ny-rooms__catalog{display:inline-flex;margin-top:18px}#new-year-rooms .ny-rooms__grid{grid-template-columns:minmax(0,1fr);gap:24px}#new-year-rooms .ny-room__visual{aspect-ratio:1.2}#new-year-rooms .ny-room__caption h3{font-size:23px}#new-year-rooms .ny-room__body{padding:20px}#new-year-rooms .ny-room__facts{grid-template-columns:1fr 1.2fr .7fr}#new-year-rooms{padding-bottom:16px}}
+@media(prefers-reduced-motion:reduce){#new-year-rooms .ny-room,#new-year-rooms .ny-room__visual img{transition:none}#new-year-rooms .ny-room:hover,#new-year-rooms .ny-room:hover img{transform:none}}
+
+#new-year-rooms .ny-room__facts dt{font-weight:400}
+#new-year-rooms .ny-room__price strong{color:#263746}

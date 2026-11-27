@@ -5,6 +5,7 @@ const path=require('node:path');
 const os=require('node:os');
 const assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
+const {safeFacts,blockCSS,contextCSS}=require('./new-year-room-theme.cjs');
 const root=path.resolve(__dirname,'..');
 const out=path.join(root,'new-year-katun-rooms');
 const demo=path.join(root,'new-year-katun-san');
@@ -29,11 +30,11 @@ const cards=rooms.map(room=>{
   return card;
 });
 let n=0;
-const block=template.replace(/<article\b[\s\S]*?<\/article>/g,()=>cards[n++])
+const block=safeFacts(template.replace(/<article\b[\s\S]*?<\/article>/g,()=>cards[n++])
   .replace('https://www.belokurikha-san.ru/room/','https://www.katun-san.ru/pricing/')
-  .replaceAll('«Белокуриха»','«Катунь»');
+  .replaceAll('«Белокуриха»','«Катунь»'));
 write(path.join(out,'block.html'),block);
-write(path.join(out,'rooms.css'),read('new-year-belokurikha-rooms/rooms.css').replaceAll('NYBelokRoomsAcrom','NYKatunRoomsAcrom').replace('max-width:1200px','max-width:1196px'));
+write(path.join(out,'rooms.css'),blockCSS(read('new-year-belokurikha-rooms/rooms.css').replaceAll('NYBelokRoomsAcrom','NYKatunRoomsAcrom').replace('max-width:1200px','max-width:1196px'),'katun'));
 for(const weight of ['Regular','Bold']){
   const dest=path.join(out,`assets/fonts/Acrom-${weight}.woff`);
   fs.mkdirSync(path.dirname(dest),{recursive:true});
@@ -60,9 +61,9 @@ const content=context.replace('<section aria-labelledby="stories-title"',`${demo
 const dialog=read('new-year-belokurikha-san/rooms-demo.html').replaceAll('ny-belok','ny-katun');
 write(path.join(demo,'index.html'),`<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Новый год — санаторий «Катунь»</title><meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="../new-year-katun-rooms/rooms.css?v=20261127"><link rel="stylesheet" href="./rooms-demo.css"><script src="./rooms-demo.js" defer></script></head>
+<link rel="stylesheet" href="./styles.css?v=20261127-green"><link rel="stylesheet" href="../new-year-katun-rooms/rooms.css?v=20261127-green"><link rel="stylesheet" href="./rooms-demo.css"><script src="./rooms-demo.js" defer></script></head>
 <body><main class="new-year-page">${content}</main>${dialog}</body></html>`);
-const demoCSS=read('new-year-belokurikha-san/styles.css').replaceAll('1200px','1196px');
+const demoCSS=read('new-year-belokurikha-san/styles.css').replaceAll('1200px','1196px')+contextCSS('katun');
 write(path.join(demo,'styles.css'),demoCSS);
 write(path.join(demo,'rooms-demo.js'),read('new-year-belokurikha-san/rooms-demo.js').replaceAll('ny-belok','ny-katun'));
 write(path.join(demo,'rooms-demo.css'),read('new-year-belokurikha-san/rooms-demo.css').replaceAll('ny-belok','ny-katun').replaceAll('1200px','1196px')+'\nbody{margin:0}.katun-demo-video{position:relative;display:block;border-radius:20px;overflow:hidden;color:white}.katun-demo-video img{display:block;width:100%;height:auto}.katun-demo-video span{position:absolute;bottom:20px;left:20px;padding:10px 16px;border-radius:10px;background:#173b53e6}.new-year-page .button-primary{display:inline-flex;align-items:center;justify-content:center}.new-year-page .stories a,.new-year-page .card-actions a{color:inherit}\n');
