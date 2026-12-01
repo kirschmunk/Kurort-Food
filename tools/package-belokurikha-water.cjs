@@ -22,4 +22,4 @@ const archive = path.join(stage, 'developer.zip');
 execFileSync('/usr/bin/zip', ['-qr', archive, 'block.html', 'README.md', 'preview.html', 'upload'], { cwd: stage });
 fs.copyFileSync(archive, path.join(root, 'developer.zip'));
 fs.rmSync(stage, { recursive: true, force: true });
-console.log('Built site-framed demo, block preview and standalone developer.zip');
+console.log('Built block-only demo, preview and standalone developer.zip');
