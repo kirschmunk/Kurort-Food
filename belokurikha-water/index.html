@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Термальная вода — блок для санатория «Белокуриха»</title>
+  <link rel="stylesheet" href="water.css">
+  <style>
+    body{margin:0;background:#fff;color:#3d3940;font-family:BKWaterAcrom,Arial,sans-serif}
+    .demo-header{max-width:1200px;margin:0 auto;min-height:110px;display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:24px}
+    .demo-logo{display:block;width:268px;height:auto;max-width:100%}.demo-contact{text-align:right;font-size:14px;line-height:1.5;color:#777}.demo-contact a{color:#009dd1;text-decoration:none;font-size:26px;font-weight:700;display:block}
+    .demo-nav{background:#009dd1}.demo-nav div{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:58px}.demo-nav a{color:white;text-decoration:none;font-size:16px}
+    .demo-meta{border-bottom:1px solid #e8edf0;background:#f8fafb;font-size:14px;color:#637580}.demo-meta div{max-width:1200px;min-height:48px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.demo-meta a{color:#007ba4;text-underline-offset:3px}
+    .demo-main{max-width:1200px;margin:auto;padding:40px 0 28px}.demo-heading{font-size:28px;line-height:1.3;font-weight:700;margin:0 0 4px;color:#3d3940}.demo-footer{padding:24px;text-align:center;border-top:1px solid #e8edf0;color:#637580;font-size:14px}.demo-footer a{color:#007ba4;text-underline-offset:3px}
+    @media(max-width:1264px){.demo-header,.demo-nav div,.demo-meta div,.demo-main{margin-left:32px;margin-right:32px}}
+    @media(max-width:760px){.demo-header{min-height:86px;margin:0 20px;gap:14px}.demo-logo{width:220px}.demo-contact a{font-size:19px}.demo-contact span{display:none}.demo-nav div{margin:0 20px;gap:22px;justify-content:flex-start;overflow:auto;white-space:nowrap;min-height:50px}.demo-nav a{font-size:14px}.demo-meta div{margin:0 20px;min-height:56px;gap:12px;font-size:13px}.demo-main{margin:0 20px;padding-top:28px}.demo-heading{font-size:25px}}
+    @media(max-width:440px){.demo-header{margin:0 16px}.demo-logo{width:176px}.demo-contact a{font-size:15px;white-space:nowrap}.demo-main{margin:0 16px}.demo-meta div{margin:0 16px;flex-wrap:wrap;justify-content:flex-start;padding:12px 0;gap:5px 16px}.demo-nav div{margin:0 16px}.demo-heading{font-size:24px}}
+  </style>
+</head>
+<body>
+  <header class="demo-header"><a href="https://www.belokurikha-san.ru/" aria-label="Сайт санатория Белокуриха"><img class="demo-logo" src="assets/logo.png" alt="Санаторий Белокуриха" width="268" height="74"></a><div class="demo-contact"><a href="tel:88007075183">8 800 707 51 83</a><span>Звонок по России бесплатный</span></div></header>
+  <nav class="demo-nav" aria-label="Разделы сайта"><div><a href="https://www.belokurikha-san.ru/about/">О санатории</a><a href="https://www.belokurikha-san.ru/pricing/numbers">Номера и цены</a><a href="https://www.belokurikha-san.ru/treatment">Лечение</a><a href="https://www.belokurikha-san.ru/promo/">Акции</a></div></nav>
+  <div class="demo-meta"><div><span>Демо нового блока · санаторий «Белокуриха»</span><a href="developer.zip" download>Исходники блока и инструкция</a></div></div>
+  <main class="demo-main"><h1 class="demo-heading">ЛЕЧЕНИЕ</h1>
+<section class="bk-water" aria-label="Термальная вода Белокурихи">
+  <div class="bk-water__notice">
+    <span class="bk-water__symbol" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="48" height="48" fill="none"><path d="M24 5C20 11 11 20 11 28a13 13 0 0 0 21 10" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 11c3 4 6 8 8 12M18 29a6 6 0 0 0 6 6M37 29v14m-7-7h14" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg>
+    </span>
+    <p class="bk-water__notice-text"><strong>Мы единственные добываем и поставляем на весь курорт</strong> азотно-кремнистую слаборадоновую термальную воду.</p>
+  </div>
+
+  <div class="bk-water__content">
+    <div class="bk-water__gallery" data-bk-water-gallery role="region" aria-roledescription="карусель" aria-label="Фотографии водных процедур">
+      <div class="bk-water__slide" data-bk-water-slide>
+        <img class="bk-water__photo" src="assets/photos/mineral-pool.jpg" alt="Гости в минеральном бассейне с подводными тренажёрами" width="1200" height="675" loading="lazy" decoding="async">
+      </div>
+      <div class="bk-water__slide" data-bk-water-slide hidden>
+        <img class="bk-water__photo bk-water__photo--bath" src="assets/photos/mineral-bath.jpg" alt="Отдых в ванне с минеральной водой" width="1200" height="600" loading="lazy" decoding="async">
+      </div>
+      <button class="bk-water__arrow bk-water__arrow--prev" data-bk-water-prev type="button" aria-label="Предыдущее фото" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="bk-water__arrow bk-water__arrow--next" data-bk-water-next type="button" aria-label="Следующее фото" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="bk-water__counter" data-bk-water-counter aria-hidden="true" hidden></span>
+      <span class="bk-water__sr-only" data-bk-water-status role="status" aria-live="polite" aria-atomic="true"></span>
+    </div>
+
+    <div class="bk-water__copy">
+      <p class="bk-water__paragraph">Только у нас <strong>ванны увеличенного объёма 400 л.</strong> При полном погружении в минеральную воду ускоряется кровоток, расширяются сосуды, улучшается всасываемость полезных микроэлементов и газов в организм. Принятие таких ванн позволяет свободно двигаться, расслабиться и испытать чувство невесомости.</p>
+      <p class="bk-water__paragraph">В санатории «Белокуриха» — единственные на курорте <strong>минеральные бассейны с подводными тренажёрами.</strong> Физические нагрузки в воде не только легче переносятся, но и благоприятно воздействуют на мышцы и суставы.</p>
+    </div>
+  </div>
+
+  <div class="bk-water__facts" role="list" aria-label="Факты о термальной воде">
+    <div class="bk-water__fact" role="listitem"><span class="bk-water__value">34–42 °C</span><span class="bk-water__label">Температура воды</span></div>
+    <div class="bk-water__fact" role="listitem"><span class="bk-water__value">100+ лет</span><span class="bk-water__label">Лечебной истории</span></div>
+    <div class="bk-water__fact" role="listitem"><span class="bk-water__value">15+ элементов</span><span class="bk-water__label">В составе воды</span></div>
+  </div>
+
+  <div class="bk-water__action"><a class="bk-water__button" href="https://www.belokurikha-san.ru/treatment">Подробнее о лечении</a></div>
+</section>
+
+  </main>
+  <footer class="demo-footer">Предпросмотр в ширине сайта 1200 px. <a href="preview.html">Открыть только блок</a></footer>
+  <script src="water.js" defer></script>
+</body>
+</html>
