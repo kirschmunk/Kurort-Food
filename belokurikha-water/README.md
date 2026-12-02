@@ -9,7 +9,7 @@
 3. Вставить содержимое `block.html` из ZIP в нужное место страницы. Для главной — в раздел «Лечение», под заголовком. Вставлять через HTML-шаблон/включаемый файл, не через визуальный редактор. `index.html` демки переносить не нужно.
 
 ```html
-<link rel="stylesheet" href="/belokurikha-water/water.css">
+<link rel="stylesheet" href="/belokurikha-water/water.css?v=20261202">
 <!-- Здесь содержимое block.html из ZIP -->
 <script src="/belokurikha-water/water.js" defer></script>
 ```
