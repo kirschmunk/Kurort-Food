@@ -9,7 +9,12 @@
       index = (index + step + count) % count;
       render(index);
     }
-    return { next: function () { move(1); }, prev: function () { move(-1); } };
+    function go(target) {
+      if (!Number.isInteger(target) || target < 0 || target >= count || target === index) return;
+      index = target;
+      render(index);
+    }
+    return { next: function () { move(1); }, prev: function () { move(-1); }, go: go };
   }
 
   function init(root) {
@@ -18,21 +23,25 @@
       var slides = Array.from(element.querySelectorAll('[data-bk-water-slide]'));
       var prev = element.querySelector('[data-bk-water-prev]');
       var next = element.querySelector('[data-bk-water-next]');
-      var counter = element.querySelector('[data-bk-water-counter]');
+      var pagination = element.querySelector('[data-bk-water-dots]');
+      var dots = Array.from(element.querySelectorAll('[data-bk-water-go]'));
       var status = element.querySelector('[data-bk-water-status]');
       if (!slides.length || !prev || !next) return;
       element.dataset.bkWaterReady = 'true';
       var initial = true;
       var gallery = createGallery(slides.length, function (index) {
         slides.forEach(function (slide, i) { slide.hidden = i !== index; });
-        if (counter) counter.textContent = (index + 1) + ' / ' + slides.length;
+        dots.forEach(function (dot) { dot.setAttribute('aria-pressed', String(Number(dot.dataset.bkWaterGo) === index)); });
         if (status && !initial) status.textContent = 'Фото ' + (index + 1) + ' из ' + slides.length;
         initial = false;
       });
       if (slides.length < 2) return;
       prev.hidden = false;
       next.hidden = false;
-      if (counter) counter.hidden = false;
+      if (pagination) pagination.hidden = false;
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () { gallery.go(Number(dot.dataset.bkWaterGo)); });
+      });
       prev.addEventListener('click', gallery.prev);
       next.addEventListener('click', gallery.next);
       element.addEventListener('keydown', function (event) {

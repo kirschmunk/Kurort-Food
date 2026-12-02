@@ -7,7 +7,7 @@ const block = fs.readFileSync(path.join(root, 'block.html'), 'utf8');
 const shell = fs.readFileSync(path.join(root, 'demo-shell.html'), 'utf8');
 if (!shell.includes('<!-- WATER_BLOCK -->')) throw new Error('Demo insertion point missing');
 fs.writeFileSync(path.join(root, 'index.html'), shell.replace('<!-- WATER_BLOCK -->', block));
-const preview = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Термальная вода — предпросмотр блока</title><link rel="stylesheet" href="water.css?v=20261202-3"><style>body{margin:0;background:#fff;padding:0 24px}@media(max-width:600px){body{padding:0 16px}}</style></head><body>' + block + '<script src="water.js" defer></script></body></html>';
+const preview = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Термальная вода — предпросмотр блока</title><link rel="stylesheet" href="water.css?v=20261202-4"><style>body{margin:0;background:#fff;padding:0 24px}@media(max-width:600px){body{padding:0 16px}}</style></head><body>' + block + '<script src="water.js?v=20261202-4" defer></script></body></html>';
 fs.writeFileSync(path.join(root, 'preview.html'), preview);
 const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'bk-water-package-'));
 const upload = path.join(stage, 'upload/belokurikha-water');
@@ -17,7 +17,7 @@ fs.cpSync(path.join(root, 'assets'), path.join(upload, 'assets'), { recursive: t
 fs.rmSync(path.join(upload, 'assets/logo.png'));
 fs.writeFileSync(path.join(stage, 'block.html'), block.replaceAll('src="assets/', 'src="/belokurikha-water/assets/'));
 fs.copyFileSync(path.join(root, 'README.md'), path.join(stage, 'README.md'));
-fs.writeFileSync(path.join(stage, 'preview.html'), preview.replaceAll('src="assets/', 'src="upload/belokurikha-water/assets/').replace('href="water.css?', 'href="upload/belokurikha-water/water.css?').replace('src="water.js"', 'src="upload/belokurikha-water/water.js"'));
+fs.writeFileSync(path.join(stage, 'preview.html'), preview.replaceAll('src="assets/', 'src="upload/belokurikha-water/assets/').replace('href="water.css?', 'href="upload/belokurikha-water/water.css?').replace('src="water.js?', 'src="upload/belokurikha-water/water.js?'));
 const archive = path.join(stage, 'developer.zip');
 execFileSync('/usr/bin/zip', ['-qr', archive, 'block.html', 'README.md', 'preview.html', 'upload'], { cwd: stage });
 fs.copyFileSync(archive, path.join(root, 'developer.zip'));

@@ -26,6 +26,31 @@ test('water galleries retain independent positions', () => {
   assert.deepEqual(second, [0, 1]);
 });
 
+// Clicking a pagination dot must select its photo and update the arrow position.
+test('water pagination selects a photo and arrows continue from that photo', () => {
+  const { createGallery } = require(file);
+  const shown = [];
+  const gallery = createGallery(3, n => shown.push(n));
+  assert.equal(typeof gallery.go, 'function');
+  gallery.go(2); gallery.next(); gallery.go(1); gallery.prev();
+  assert.deepEqual(shown, [0, 2, 0, 1, 0]);
+});
+
+test('water pagination ignores unavailable photos and repeated current selection', () => {
+  const { createGallery } = require(file);
+  const shown = [], empty = [], single = [];
+  const gallery = createGallery(2, n => shown.push(n));
+  assert.equal(typeof gallery.go, 'function');
+  [0, -1, 2, 0.5, NaN, Infinity, '1'].forEach(n => gallery.go(n));
+  gallery.go(1); gallery.go(1);
+  const a = createGallery(0, n => empty.push(n));
+  const b = createGallery(1, n => single.push(n));
+  a.go(0); b.go(0); b.go(1);
+  assert.deepEqual(shown, [0, 1]);
+  assert.deepEqual(empty, []);
+  assert.deepEqual(single, [0]);
+});
+
 test('empty gallery never announces a nonexistent slide; single stays on its photo', () => {
   assert.ok(fs.existsSync(file), 'Gallery implementation is not present yet');
   const { createGallery } = require(file);
