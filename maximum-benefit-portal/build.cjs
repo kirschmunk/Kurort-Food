@@ -12,11 +12,20 @@ try {
   const dest = path.join(temp, 'maximum-benefit-portal');
   fs.mkdirSync(dest);
   for (const file of ['page-content.html', 'styles.css', 'script.js', 'README.md']) fs.copyFileSync(path.join(root, file), path.join(dest, file));
-  fs.cpSync(path.join(root, 'assets'), path.join(dest, 'assets'), {recursive:true, filter:p=>!p.endsWith('.DS_Store') && !p.endsWith('/logo.png')});
+  const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+  const assets = new Set([
+    ...[...fragment.matchAll(/(?:src|href)="(\.\/assets\/[^"#]+)"/g)].map(m=>m[1]),
+    ...[...css.matchAll(/url\(['"]?(\.\/assets\/[^)'" ]+)/g)].map(m=>m[1])
+  ]);
+  for (const asset of assets) {
+    const target = path.join(dest, asset);
+    fs.mkdirSync(path.dirname(target), {recursive:true});
+    fs.copyFileSync(path.join(root, asset), target);
+  }
   const archive = path.join(temp, 'source.zip');
   execFileSync('zip', ['-qr', archive, 'maximum-benefit-portal'], {cwd:temp});
   const downloads = path.resolve(root, '../downloads');
   fs.mkdirSync(downloads, {recursive:true});
   fs.copyFileSync(archive, path.join(downloads, 'maximum-benefit-portal-source.zip'));
-  console.log('Built CMS fragment and source ZIP (no demo header, dialog, analytics or submission code).');
+  console.log('Built CMS fragment and source ZIP with referenced assets only (no template sections or demo dialog).');
 } finally {fs.rmSync(temp, {recursive:true, force:true});}

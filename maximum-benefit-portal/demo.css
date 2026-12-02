@@ -1,10 +1,4 @@
 body{margin:0;background:#fff;font-family:MB-Acrom,Arial,sans-serif;color:#111820}
-.mb-demo-header{background:#fff;border-bottom:1px solid #e8e8e8}
-.mb-demo-header__top{max-width:1196px;width:calc(100% - 48px);margin:auto;min-height:110px;display:flex;align-items:center;gap:28px}
-.mb-demo-header__top>a:first-child{margin-right:auto}.mb-demo-header__top img{display:block;width:200px;height:auto}
-.mb-demo-header__contacts{display:flex;flex-direction:column;align-items:center;gap:7px}.mb-demo-header__contacts a{font-size:23px;text-decoration:none;color:#37343b;font-weight:700}.mb-demo-header__contacts span{font-size:12px}
-.mb-demo-header__booking{background:#3ab5e9;color:#fff;text-decoration:none;text-transform:uppercase;padding:18px 30px;border-radius:14px;box-shadow:0 3px 8px #0002;font-weight:700;font-size:14px}
-.mb-demo-header__nav{max-width:1196px;width:calc(100% - 48px);margin:auto;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font-size:15px}.mb-demo-header__nav a{color:inherit;text-decoration:none}.mb-demo-header__nav a:hover{text-decoration:underline}
 .mb-demo-dialog{box-sizing:border-box;position:fixed;max-width:480px;width:calc(100% - 40px);padding:40px 32px;border:0;border-radius:18px;color:#263746;font-family:MB-Acrom,Arial,sans-serif;box-shadow:0 20px 90px #0004}
 .mb-demo-dialog::backdrop{background:#10232db3}.mb-demo-dialog h2{margin:0 0 20px;font-size:28px}.mb-demo-dialog p{line-height:1.55}.mb-demo-dialog__note{font-size:14px;color:#65737c}.mb-demo-dialog>a{display:inline-block;margin-top:8px;font-size:23px;font-weight:700;color:#0876a5}.mb-demo-dialog__close{position:absolute;right:10px;top:8px;border:0;background:none;color:#263746;font-size:30px;width:40px;height:40px;cursor:pointer}
-@media(max-width:700px){.mb-demo-header__top{min-height:90px;gap:12px;width:calc(100% - 36px)}.mb-demo-header__top img{width:140px}.mb-demo-header__contacts a{font-size:15px}.mb-demo-header__contacts span{font-size:10px}.mb-demo-header__booking{display:none}.mb-demo-header__nav{font-size:13px;width:calc(100% - 36px);padding:12px 0;gap:20px;overflow:auto;white-space:nowrap;justify-content:flex-start}.mb-demo-dialog{padding:38px 24px}}
+@media(max-width:700px){.mb-demo-dialog{padding:38px 24px}}

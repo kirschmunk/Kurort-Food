@@ -1,16 +1,11 @@
 <main class="maximum-benefit-page" id="maximum-benefit">
-    <section class="mb-hero" aria-labelledby="mb-title">
-      <img class="mb-hero__image" src="./assets/hero-family.jpg" width="1800" height="1200" fetchpriority="high" alt="Семья отдыхает в санатории">
-      <div class="mb-wrap mb-hero__content"><h1 id="mb-title">Сезон максимальной выгоды</h1></div>
-    </section>
-
     <div class="mb-wrap">
       <section class="mb-intro" aria-labelledby="mb-intro-title">
         <div class="mb-intro__copy">
           <h2 id="mb-intro-title">Специальные условия<br>для постоянных гостей</h2>
           <p>Возвращайтесь в Белокуриху с дополнительными преимуществами — для гостей, которые уже отдыхали в одном из санаториев нашей сети, мы подготовили три приятных бонуса при заезде в период с 9 января по 28 февраля 2027 года.</p>
         </div>
-        <img src="./assets/reception.jpg" width="796" height="435" alt="Встреча гостя на ресепшене санатория" loading="lazy">
+        <img src="./assets/reception.jpg" width="796" height="435" alt="Встреча гостя на ресепшене санатория" fetchpriority="high">
       </section>
 
       <section class="mb-upgrade" aria-labelledby="mb-bonus-one" data-mb-carousel aria-roledescription="карусель">
@@ -40,9 +35,9 @@
           </div>
         </div>
         <div class="mb-carousel-controls">
-          <button type="button" class="mb-carousel-arrow" data-mb-prev aria-label="Предыдущее повышение категории">←</button>
+          <button type="button" class="mb-carousel-arrow" data-mb-prev aria-label="Предыдущее повышение категории"><svg viewBox="0 0 10 16" aria-hidden="true" focusable="false"><path d="M8 1 1 8l7 7"/></svg></button>
           <div class="mb-dots" aria-label="Повышение категории"><button type="button" data-mb-go="0" aria-label="Стандарт — Комфорт" aria-pressed="true"></button><button type="button" data-mb-go="1" aria-label="Комфорт — Престиж" aria-pressed="false"></button><button type="button" data-mb-go="2" aria-label="Престиж — Джуниор сюит" aria-pressed="false"></button></div>
-          <button type="button" class="mb-carousel-arrow" data-mb-next aria-label="Следующее повышение категории">→</button>
+          <button type="button" class="mb-carousel-arrow" data-mb-next aria-label="Следующее повышение категории"><svg viewBox="0 0 10 16" aria-hidden="true" focusable="false"><path d="m2 1 7 7-7 7"/></svg></button>
         </div>
         <span class="mb-visually-hidden" data-mb-status aria-live="polite" aria-atomic="true">Слайд 1 из 3</span>
       </section>
@@ -89,28 +84,10 @@
             <img data-mb-slide src="./assets/leisure-4.jpg" width="1059" height="706" alt="Совместный досуг гостей санатория" loading="lazy" hidden>
             <img data-mb-slide src="./assets/leisure-5.jpg" width="1059" height="706" alt="Отдых и общение в санатории" loading="lazy" hidden>
           </div>
-          <div class="mb-carousel-controls"><button type="button" class="mb-carousel-arrow" data-mb-prev aria-label="Предыдущее фото">←</button><div class="mb-dots" aria-label="Фотографии досуга"><button type="button" data-mb-go="0" aria-label="Фото 1" aria-pressed="true"></button><button type="button" data-mb-go="1" aria-label="Фото 2" aria-pressed="false"></button><button type="button" data-mb-go="2" aria-label="Фото 3" aria-pressed="false"></button><button type="button" data-mb-go="3" aria-label="Фото 4" aria-pressed="false"></button><button type="button" data-mb-go="4" aria-label="Фото 5" aria-pressed="false"></button></div><button type="button" class="mb-carousel-arrow" data-mb-next aria-label="Следующее фото">→</button></div>
+          <div class="mb-carousel-controls"><button type="button" class="mb-carousel-arrow" data-mb-prev aria-label="Предыдущее фото"><svg viewBox="0 0 10 16" aria-hidden="true" focusable="false"><path d="M8 1 1 8l7 7"/></svg></button><div class="mb-dots" aria-label="Фотографии досуга"><button type="button" data-mb-go="0" aria-label="Фото 1" aria-pressed="true"></button><button type="button" data-mb-go="1" aria-label="Фото 2" aria-pressed="false"></button><button type="button" data-mb-go="2" aria-label="Фото 3" aria-pressed="false"></button><button type="button" data-mb-go="3" aria-label="Фото 4" aria-pressed="false"></button><button type="button" data-mb-go="4" aria-label="Фото 5" aria-pressed="false"></button></div><button type="button" class="mb-carousel-arrow" data-mb-next aria-label="Следующее фото"><svg viewBox="0 0 10 16" aria-hidden="true" focusable="false"><path d="m2 1 7 7-7 7"/></svg></button></div>
           <span class="mb-visually-hidden" data-mb-status aria-live="polite" aria-atomic="true">Слайд 1 из 5</span>
         </div>
       </section>
 
-      <!-- CMS: these two sections may be replaced by the portal's native offers/voucher widgets. -->
-      <section class="mb-catalog mb-catalog--offers" aria-labelledby="mb-offers-title">
-        <h2 id="mb-offers-title">Акции</h2>
-        <div class="mb-catalog__grid">
-          <article class="mb-offer"><a href="https://belokurikha.ru/sales/dostojnyj-vozrast-55-2/"><img src="./assets/offer-age.png" width="221" height="221" alt="Достойный возраст 55+" loading="lazy"></a><h3>Достойный возраст 55+</h3><p class="mb-offer__subtitle">Скидка 15%</p><p>Особенное предложение — для гостей 55+. Скидки на путевки от 2 дней.</p><a class="mb-more" href="https://belokurikha.ru/sales/dostojnyj-vozrast-55-2/">Подробнее</a></article>
-          <article class="mb-offer"><a href="https://belokurikha.ru/sales/novyj-god-v-belokurihe-2/"><img src="./assets/offer-new-year.png" width="221" height="221" alt="Новый год в Белокурихе" loading="lazy"></a><h3>Новый год в Белокурихе!</h3><p class="mb-offer__subtitle">31 декабря — 10 января</p><p>Начните год с ярких впечатлений!</p><a class="mb-more" href="https://belokurikha.ru/sales/novyj-god-v-belokurihe-2/">Подробнее</a></article>
-          <article class="mb-offer"><a href="https://belokurikha.ru/sales/mentalnoe-zdorove/"><img src="./assets/offer-mental.png" width="221" height="221" alt="Сезон ментального здоровья" loading="lazy"></a><h3>Сезон ментального здоровья</h3><p class="mb-offer__subtitle">4 ноября — 24 декабря</p><p>Мы подготовили целый набор активностей и интересных предложений!</p><a class="mb-more" href="https://belokurikha.ru/sales/mentalnoe-zdorove/">Подробнее</a></article>
-        </div>
-        <a class="mb-button mb-catalog__all" href="https://belokurikha.ru/sales/">Все акции</a>
-      </section>
-      <section class="mb-catalog mb-catalog--vouchers" aria-labelledby="mb-vouchers-title">
-        <h2 id="mb-vouchers-title">Все путевки</h2>
-        <div class="mb-catalog__grid">
-          <article class="mb-voucher"><img src="./assets/voucher-classic.jpg" width="523" height="426" alt="Минеральная ванна в санатории" loading="lazy"><h3>Санаторно-курортная «Классик»</h3><p>Идеальный вариант для тех, кто хочет серьезно заняться своим здоровьем</p><p class="mb-voucher__price">от 104 400 руб.</p><a class="mb-button" href="https://belokurikha.ru/putevki/san-kur/">Подробнее</a></article>
-          <article class="mb-voucher"><img src="./assets/voucher-premium.jpg" width="523" height="426" alt="Семейный отдых в санатории" loading="lazy"><h3>«Премиум» от 12 дней</h3><p>Привилегированный отдых и удаленная поддержка после лечения</p><p class="mb-voucher__price">от 181 200 руб.</p><a class="mb-button" href="https://belokurikha.ru/putevki/premium/">Подробнее</a></article>
-          <article class="mb-voucher"><img src="./assets/voucher-checkup.jpg" width="523" height="426" alt="Отдых в бассейне" loading="lazy"><h3>«Премиум Чек-ап»</h3><p>Полное обследование и эффективное лечение</p><p class="mb-voucher__price">от 182 400 руб.</p><a class="mb-button" href="https://belokurikha.ru/putevki/putevka-premium-check-up/">Подробнее</a></article>
-        </div>
-      </section>
     </div>
   </main>

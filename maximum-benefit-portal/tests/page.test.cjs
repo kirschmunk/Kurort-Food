@@ -32,7 +32,12 @@ test('empty and single-photo galleries never announce nonexistent slides', () =>
 // Catch handoff accidentally shipping the entire demo or missing a referenced dependency.
 test('CMS package is self-contained and preserves the exact supplied calendar', () => {
   assert.ok(fs.existsSync(path.join(root, 'build.cjs')), 'Package builder is missing');
-  execFileSync(process.execPath, [path.join(root, 'build.cjs')]);
+  // Authoring-only assets must not leak into the integration archive.
+  const unusedAsset = path.join(root, 'assets', 'unused-package-test.txt');
+  try {
+    fs.writeFileSync(unusedAsset, 'Not referenced by the page.');
+    execFileSync(process.execPath, [path.join(root, 'build.cjs')]);
+  } finally { fs.rmSync(unusedAsset, {force:true}); }
   const fragment = fs.readFileSync(path.join(root, 'page-content.html'), 'utf8');
   assert.ok(!/<(?:header|dialog|html|head|body)\b/i.test(fragment), 'CMS fragment contains demo chrome');
   assert.ok(!/figma\.com\/api\/mcp\/asset/.test(fragment), 'Temporary image URL leaked');
@@ -53,4 +58,7 @@ test('CMS package is self-contained and preserves the exact supplied calendar', 
     assert.ok(fs.statSync(path.resolve(root, url)).size > 0, `Empty asset ${url}`);
     assert.ok(entries.includes('maximum-benefit-portal/' + url.slice(2)), `ZIP missing ${url}`);
   }
+  const includedAssets = entries.filter(p => p.startsWith('maximum-benefit-portal/assets/') && !p.endsWith('/'));
+  const referencedAssets = [...new Set(urls.map(url => 'maximum-benefit-portal/' + url.slice(2)))];
+  assert.deepEqual(includedAssets.sort(), referencedAssets.sort(), 'ZIP contains unused template or authoring assets');
 });
