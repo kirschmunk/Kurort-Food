@@ -6,6 +6,25 @@ const {execFileSync} = require('node:child_process');
 const {createHash} = require('node:crypto');
 const root = path.join(__dirname, '..');
 const source = path.join(root, 'script.js');
+// Catch substituted font binaries: these hashes were measured from the portal's
+// actual Regular/Bold font responses on 2026-12-02, independently of this package.
+test('typography ships the exact Acrom fonts used by the portal', () => {
+  const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+  const portalHashes = {
+    400: '1e5774f23123e01a0facb9b7f3688fb26e860e971a699438de4905bcf4eefa2c',
+    700: '2642aadce051b5e36e2b2f00bbfc8154051f522b35176d9051926e3e17bd703b'
+  };
+  const faces = [...css.matchAll(/@font-face\s*\{([^}]+)\}/g)].map(([, rule]) => ({
+    weight: rule.match(/font-weight:\s*(\d+)/)?.[1],
+    url: rule.match(/url\(['"]?([^)'" ]+)/)?.[1]
+  }));
+  for (const [weight, expected] of Object.entries(portalHashes)) {
+    const face = faces.find(face => face.weight === weight);
+    assert.ok(face?.url, `Missing Acrom ${weight} font face`);
+    const bytes = fs.readFileSync(path.resolve(root, face.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), expected, `Acrom ${weight} differs from the portal`);
+  }
+});
 // Catch a carousel advancing out of bounds, galleries sharing state, or lost callbacks.
 test('maximum-benefit carousels wrap, notify and keep independent positions', () => {
   assert.ok(fs.existsSync(source), 'Carousel implementation is missing');
