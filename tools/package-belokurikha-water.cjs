@@ -7,7 +7,7 @@ const block = fs.readFileSync(path.join(root, 'block.html'), 'utf8');
 const shell = fs.readFileSync(path.join(root, 'demo-shell.html'), 'utf8');
 if (!shell.includes('<!-- WATER_BLOCK -->')) throw new Error('Demo insertion point missing');
 fs.writeFileSync(path.join(root, 'index.html'), shell.replace('<!-- WATER_BLOCK -->', block));
-const preview = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Термальная вода — предпросмотр блока</title><link rel="stylesheet" href="water.css?v=20261202"><style>body{margin:0;background:#fff;padding:0 24px}@media(max-width:600px){body{padding:0 16px}}</style></head><body>' + block + '<script src="water.js" defer></script></body></html>';
+const preview = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Термальная вода — предпросмотр блока</title><link rel="stylesheet" href="water.css?v=20261202-2"><style>body{margin:0;background:#fff;padding:0 24px}@media(max-width:600px){body{padding:0 16px}}</style></head><body>' + block + '<script src="water.js" defer></script></body></html>';
 fs.writeFileSync(path.join(root, 'preview.html'), preview);
 const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'bk-water-package-'));
 const upload = path.join(stage, 'upload/belokurikha-water');
