@@ -51,7 +51,22 @@ for (const [slug, href] of [
         assert.ok(fs.existsSync(path.join(root,url)), `Missing local font: ${url}`);
       }
       const zip = path.join(root,'developer.zip');
+      if (slug === 'katun-water') {
+        const consolePath = path.join(root, 'preview-console.js');
+        assert.ok(fs.existsSync(consolePath), 'Katun needs a paste-ready temporary preview');
+        const code = fs.readFileSync(consolePath, 'utf8');
+        assert.equal(fs.readFileSync(path.join(root, 'preview-console.txt'), 'utf8'), code);
+        // Parse the real generated payload without executing it on a live website.
+        const payload = JSON.parse(code.match(/^const previewDocument = (.+);$/m)[1]);
+        const preview = parse(payload);
+        const photos = preview.filter(([tag]) => tag === 'img').map(([,a]) => a.src);
+        assert.deepEqual(photos, ['water-on-stones.webp','woman-in-bath.webp','pool-training.webp','man-in-blue-bath.webp'].map(name => `https://kirschmunk.github.io/Kurort-Food/katun-water/assets/photos/${name}`));
+        assert.equal(preview.filter(([,a]) => 'data-bk-water-go' in a).length, 4);
+        assert.equal(preview.filter(([tag,a]) => tag === 'script' && a.src).length, 0, 'Carousel is included, not loaded as remote executable code');
+        new (require('node:vm').Script)(code);
+      }
       const entries = execFileSync('unzip',['-Z1',zip],{encoding:'utf8'}).trim().split('\n');
+      if (slug === 'katun-water') assert.ok(entries.includes('preview-console.txt'));
       for (const [,url] of css.matchAll(/url\(["']?([^\)"']+)["']?\)/g)) {
         assert.ok(entries.includes(`upload/${slug}/${url}`), `Archive missing font: ${url}`);
       }

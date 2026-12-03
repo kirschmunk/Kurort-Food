@@ -1,0 +1,5 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Проверка временного просмотра</title>
+<style>body{margin:0;font:18px Arial;background:#fafafa}header,footer{padding:24px;background:#ddd}main{padding:24px}button{font-size:16px;padding:10px}iframe{border:10px solid red!important}p{color:purple}</style></head><body>
+<header>Исходная шапка сайта</header><main><p>Исходное содержимое не должно изменяться</p><button id="insert">Показать временный блок</button><input value="Не изменять" aria-label="Контрольное поле"></main><footer id="footer">Исходный подвал сайта</footer>
+<script>document.getElementById('insert').onclick=()=>{const script=document.createElement('script');script.src='../../../katun-water/preview-console.js?v='+Date.now();script.onload=()=>script.remove();document.head.append(script);};</script>
+</body></html>
