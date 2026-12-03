@@ -1,0 +1,7 @@
+/* Katun: approved restrained green palette, 1400 px site content column. */
+.bk-water.bk-water--katun{--bk-water-accent:#4f806d;--bk-water-deep:#284d42;--bk-water-soft:#f1f7f3;--bk-water-ink:#3b3b3b;max-width:1400px}
+.bk-water.bk-water--katun .bk-water__notice,.bk-water.bk-water--katun .bk-water__fact{border-color:#d8e8df}
+.bk-water.bk-water--katun .bk-water__gallery{background:#edf4f0}
+.bk-water.bk-water--katun .bk-water__label{color:#596b61}
+.bk-water.bk-water--katun .bk-water__button:hover{background:#3f6f5d}
+.bk-water.bk-water--katun .bk-water__button:focus-visible,.bk-water.bk-water--katun .bk-water__arrow:focus-visible,.bk-water.bk-water--katun .bk-water__dot:focus-visible{outline-color:#284d42}

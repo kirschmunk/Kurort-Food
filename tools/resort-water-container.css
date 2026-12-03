@@ -1,0 +1,28 @@
+/* Respond to the actual host column, including narrow columns on desktop. */
+.bk-water:is(.bk-water--katun,.bk-water--sibir){container:resort-water / inline-size}
+@container resort-water (max-width:760px){
+  .bk-water .bk-water__content{grid-template-columns:minmax(0,1fr);gap:24px;margin-bottom:24px}
+  .bk-water .bk-water__gallery{min-height:0;aspect-ratio:3/2}
+  .bk-water .bk-water__notice{padding:21px 22px;gap:18px;margin-bottom:24px}
+  .bk-water .bk-water__notice-text{font-size:17px}
+  .bk-water .bk-water__copy{padding:0;gap:18px}
+  .bk-water .bk-water__paragraph{font-size:17px}
+  .bk-water .bk-water__facts{gap:12px}
+  .bk-water .bk-water__fact{padding:18px 8px;min-height:106px}
+  .bk-water .bk-water__value{font-size:23px}
+  .bk-water .bk-water__label{font-size:14px}
+}
+@container resort-water (max-width:440px){
+  .bk-water .bk-water__notice{align-items:flex-start;padding:20px 18px;gap:13px;border-radius:16px}
+  .bk-water .bk-water__symbol{flex-basis:32px;padding-top:3px}
+  .bk-water .bk-water__symbol svg{width:32px;height:32px}
+  .bk-water .bk-water__notice-text,.bk-water .bk-water__paragraph{font-size:16px}
+  .bk-water .bk-water__gallery{border-radius:16px}
+  .bk-water .bk-water__arrow--prev{left:10px}
+  .bk-water .bk-water__arrow--next{right:10px}
+  .bk-water .bk-water__facts{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:24px}
+  .bk-water .bk-water__fact{min-height:86px;padding:14px 12px}
+  .bk-water .bk-water__value{font-size:25px}
+  .bk-water .bk-water__label{font-size:16px}
+  .bk-water .bk-water__button{width:100%;padding:14px 18px;font-size:19px}
+}

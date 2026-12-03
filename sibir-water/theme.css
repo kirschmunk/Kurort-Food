@@ -1,0 +1,15 @@
+/* Sibir's current Onest font is bundled locally; no Google Fonts request. */
+@font-face{font-family:SibirWaterOnest;src:url("assets/fonts/Onest-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:SibirWaterOnest;src:url("assets/fonts/Onest-Bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+/* Inner widths of the live site's 1320/1140/960/720 px containers (12 px padding). */
+.bk-water.bk-water--sibir{--bk-water-accent:#f55361;--bk-water-deep:#b54a55;--bk-water-soft:#fff6f6;--bk-water-ink:#383435;max-width:1296px;font-family:SibirWaterOnest,Arial,sans-serif}
+.bk-water.bk-water--sibir .bk-water__notice,.bk-water.bk-water--sibir .bk-water__fact{border-color:#f3dfe2}
+.bk-water.bk-water--sibir .bk-water__notice-text strong,.bk-water.bk-water--sibir .bk-water__value{color:var(--bk-water-deep)}
+.bk-water.bk-water--sibir .bk-water__gallery{background:#fff6f6}
+.bk-water.bk-water--sibir .bk-water__label{color:#716569}
+.bk-water.bk-water--sibir .bk-water__button:hover{background:#df4352}
+.bk-water.bk-water--sibir .bk-water__button:focus-visible,.bk-water.bk-water--sibir .bk-water__arrow:focus-visible,.bk-water.bk-water--sibir .bk-water__dot:focus-visible{outline-color:#9c3440}
+@media(max-width:1399px){.bk-water.bk-water--sibir{max-width:1116px}}
+@media(max-width:1199px){.bk-water.bk-water--sibir{max-width:936px}}
+@media(max-width:991px){.bk-water.bk-water--sibir{max-width:696px}}
+@media(max-width:767px){.bk-water.bk-water--sibir{max-width:100%}}
