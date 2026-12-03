@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Проверка узкой колонки</title>
+<style>body{margin:0;padding:16px;background:#eee}.host{width:min(620px,100%);margin:auto}#outside{color:rgb(10,20,30);background:rgb(240,240,240);border-radius:0}</style></head>
+<body><button id="outside">Соседняя кнопка сайта</button><main class="host"></main>
+<script>
+(async () => {
+  const key = new URLSearchParams(location.search).get('resort') || 'katun';
+  if (!['katun','belokurikha','sibir'].includes(key)) throw new Error('Unknown fixture');
+  const base = '../../../maximum-benefit-' + key + '/';
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'styles.css'; document.head.append(css);
+  const html = await (await fetch(base + 'page-content.html')).text();
+  document.querySelector('.host').innerHTML = html.replaceAll('./assets/', base + 'assets/');
+  const js = document.createElement('script'); js.src = base + 'script.js'; document.body.append(js);
+})();
+</script></body></html>
