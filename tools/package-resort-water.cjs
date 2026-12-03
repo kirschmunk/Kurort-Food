@@ -15,7 +15,7 @@ function build(outputRoot) {
   const originalCss = fs.readFileSync(path.join(source, 'water.css'), 'utf8');
   const responsiveCss = fs.readFileSync(path.join(__dirname, 'resort-water-container.css'), 'utf8');
   for (const resort of variants) {
-    const version = resort.theme === 'katun' ? '20261203-2' : '20261203-1';
+    const version = '20261203-2';
     const root = path.join(outputRoot, resort.slug);
     fs.mkdirSync(root, { recursive: true });
     const block = originalBlock
